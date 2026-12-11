@@ -10,6 +10,7 @@ const nav = [
   { label: 'Suppliers', href: '/suppliers', icon: '🏭' },
   { label: 'Foot Count', href: '/foot-count', icon: '👣' },
   { label: 'Finance', href: '/finance', icon: '💰' },
+  { label: 'Invoice Profit', href: '/invoice-profit', icon: '🧮' },
   { label: 'Staff', href: '/staff', icon: '👤' },
   { label: 'Staff Sales', href: '/staff-sales', icon: '📈' },
   { label: 'Lab Jobs', href: '/lab', icon: '🔬' },

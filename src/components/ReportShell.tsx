@@ -12,6 +12,7 @@ interface Props {
   ready: boolean;
   error?: string;
   footerNote?: string;
+  landscape?: boolean;
   children: React.ReactNode;
 }
 
@@ -20,7 +21,8 @@ export const fmtLKR = (n: number) =>
 
 const fmtDay = (d: string) => format(new Date(d + 'T00:00:00'), 'MMM dd, yyyy');
 
-export default function ReportShell({ title, startDate, endDate, ready, error, footerNote, children }: Props) {
+export default function ReportShell({ title, startDate, endDate, ready, error, footerNote, landscape, children }: Props) {
+  const pageWidth = landscape ? '297mm' : '210mm';
   useEffect(() => {
     if (!ready || error) return;
     // Let fonts and layout settle before the print dialog takes a snapshot.
@@ -31,13 +33,13 @@ export default function ReportShell({ title, startDate, endDate, ready, error, f
   return (
     <div className="report-root">
       <style>{`
-        @page { size: A4; margin: 12mm; }
+        @page { size: A4 ${landscape ? 'landscape' : 'portrait'}; margin: 12mm; }
         html, body { background: #e2e8f0 !important; }
         .report-root { min-height: 100vh; padding: 24px 0; color: #1e293b; font-size: 13px; }
-        .report-toolbar { max-width: 210mm; margin: 0 auto 16px; display: flex; justify-content: flex-end; gap: 8px; }
+        .report-toolbar { max-width: ${pageWidth}; margin: 0 auto 16px; display: flex; justify-content: flex-end; gap: 8px; }
         .report-toolbar button { padding: 8px 16px; border-radius: 6px; border: 1px solid #cbd5e1; background: white; cursor: pointer; font-size: 13px; }
         .report-toolbar button.primary { background: #2563eb; border-color: #2563eb; color: white; }
-        .report-page { max-width: 210mm; margin: 0 auto; background: white; padding: 36px 44px; box-shadow: 0 2px 12px rgba(0,0,0,.12); box-sizing: border-box; }
+        .report-page { max-width: ${pageWidth}; margin: 0 auto; background: white; padding: 36px 44px; box-shadow: 0 2px 12px rgba(0,0,0,.12); box-sizing: border-box; }
         .report-page table { width: 100%; border-collapse: collapse; }
         .report-page th { background: #f1f5f9; color: #475569; font-weight: 600; font-size: 12px; padding: 10px 12px; border-bottom: 2px solid #cbd5e1; }
         .report-page td { padding: 9px 12px; border-bottom: 1px solid #e2e8f0; }
